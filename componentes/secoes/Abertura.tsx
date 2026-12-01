@@ -166,7 +166,7 @@ export function Abertura({ chamada, nome, campus, retrato, video, numeros }: Abe
             <span aria-hidden className="absolute right-[-4%] top-[52%] size-2.5 rounded-full bg-lima" />
             <span aria-hidden className="absolute left-[2%] top-[58%] size-3 rounded-full border-[3px] border-lima" />
 
-            <motion.div style={{ x: fotoX, y: fotoY }}>
+            <motion.div style={{ x: fotoX, y: fotoY }} className="drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)]">
               {retrato ? (
                 <img
                   src={retrato}
@@ -174,7 +174,7 @@ export function Abertura({ chamada, nome, campus, retrato, video, numeros }: Abe
                   width={740}
                   height={1333}
                   fetchPriority="high"
-                  className="mx-auto h-[66svh] min-h-[26rem] max-h-[50rem] w-auto sm:h-[74svh] drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)] [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
+                  className="mx-auto h-[66svh] min-h-[26rem] max-h-[50rem] w-auto sm:h-[74svh] [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
                 />
               ) : (
                 <div className="grid size-72 place-items-center font-display text-8xl font-extrabold text-lima">ÁL</div>
