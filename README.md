@@ -109,7 +109,7 @@ As mídias ficam em [`public/midia/`](public/midia/). Cada uma é procurada pelo
 
 | Arquivo (nome-base)              | Onde aparece                                       | Sugestão de tamanho |
 | -------------------------------- | -------------------------------------------------- | ------------------- |
-| `professor`                      | Foto da abertura e do "Sobre"                      | 800×800, quadrada   |
+| `professor`                      | Caricatura da abertura e do "Sobre"                | 800×800, quadrada   |
 | `projetos/<capa>`                | Capa de cada subapp (campo `capa` em `subapps.ts`) | 1600×1000 (16:10)   |
 | `destaque-principal` (opcional)  | Fundo do cartão grande de "Em destaque"            | 1600×1600           |
 | `contato`                        | Ilustração da chamada final                        | 1080×800            |

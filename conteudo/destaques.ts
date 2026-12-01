@@ -8,12 +8,19 @@ import type { Destaque, LinkExterno } from '@/lib/tipos';
  */
 export const destaques: Destaque[] = [
   {
-    rotulo: 'Novo laboratório',
-    titulo: 'Geo3D: sólidos que se abrem na sua tela',
+    rotulo: 'Extensão · oficina',
+    titulo: 'Introdução à Impressão 3D',
     texto:
-      'Gire, planifique e projete cinco sólidos geométricos. Dez desafios para revisar Computação Gráfica no seu ritmo.',
-    link: { rotulo: 'Conhecer o Geo3D', url: 'https://github.com/abner-lucas/geo3d-lab-interativo-cg' },
+      'Do modelo pronto à peça na sua mão: ache modelos gratuitos, grave seu nome no fatiador e imprima no Laboratório IFPA MAKER Marajó. Para estudantes, servidores e comunidade, sem precisar saber modelar.',
+    link: { rotulo: 'Conhecer a oficina', url: 'https://abner-lucas.github.io/oficinas/impressao-3d' },
     tom: 'lima',
+  },
+  {
+    rotulo: 'Extensão · curso',
+    titulo: 'Letramento Digital em IA',
+    texto: 'Formação gratuita de 20 horas em 4 módulos, direto pelo celular, para estudantes e moradores de Belém. PRODEPA, iSACI e IFPA.',
+    link: { rotulo: 'Conhecer o curso', url: 'https://abner-lucas.github.io/letramento-digital-em-ia/' },
+    tom: 'violeta',
   },
   {
     rotulo: 'Pesquisa em andamento',
@@ -21,13 +28,6 @@ export const destaques: Destaque[] = [
     texto: 'Visão computacional para otimizar peneiras nas batedeiras de açaí de Breves.',
     link: { rotulo: 'Ver pesquisa', url: '/pesquisa' },
     tom: 'coral',
-  },
-  {
-    rotulo: 'Extensão',
-    titulo: 'Letramento Digital em IA',
-    texto: 'Curso aberto para estudantes e comunidades de Belém, com PRODEPA, iSACI, IFPA e UFPA.',
-    link: { rotulo: 'Conhecer o curso', url: 'https://abner-lucas.github.io/letramento-digital-em-ia/' },
-    tom: 'violeta',
   },
 ];
 

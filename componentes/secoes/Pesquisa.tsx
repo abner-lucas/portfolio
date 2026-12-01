@@ -8,6 +8,7 @@ import { TituloSecao } from '@/componentes/ui/TituloSecao';
 import { BotaoLink, SetaCirculo } from '@/componentes/ui/Botao';
 import { Revelar } from '@/componentes/ui/Revelar';
 import { cn } from '@/lib/utils';
+import { CATEGORIAS_PESQUISA } from '@/conteudo/pesquisa';
 
 interface PesquisaProps {
   trabalhos: Trabalho[];
@@ -16,17 +17,20 @@ interface PesquisaProps {
   orcid: string;
 }
 
-const CATEGORIAS: ('Tudo' | CategoriaTrabalho)[] = [
-  'Tudo',
-  'Projeto de pesquisa',
-  'Capítulo de livro',
-  'Pesquisa aberta',
-  'Orientação de TCC',
-  'Extensão',
-];
 
 /** Produção acadêmica em formato de tabela, filtrável por categoria. */
-export function Pesquisa({ trabalhos, areas, lattes, orcid, semCabecalho = false }: PesquisaProps & { semCabecalho?: boolean }) {
+export function Pesquisa({
+  trabalhos: todos,
+  areas,
+  lattes,
+  orcid,
+  semCabecalho = false,
+  categorias = CATEGORIAS_PESQUISA,
+  id = 'pesquisa',
+  rotulo = 'Pesquisa',
+}: PesquisaProps & { semCabecalho?: boolean; categorias?: CategoriaTrabalho[]; id?: string; rotulo?: string }) {
+  const CATEGORIAS: ('Tudo' | CategoriaTrabalho)[] = ['Tudo', ...categorias];
+  const trabalhos = useMemo(() => todos.filter((t) => categorias.includes(t.categoria)), [todos, categorias]);
   const [filtro, setFiltro] = useState<(typeof CATEGORIAS)[number]>('Tudo');
   const lista = useMemo(
     () =>
@@ -37,7 +41,7 @@ export function Pesquisa({ trabalhos, areas, lattes, orcid, semCabecalho = false
   );
 
   return (
-    <Secao id="pesquisa" rotulo="Pesquisa" divisor={!semCabecalho}>
+    <Secao id={id} rotulo={rotulo} divisor={!semCabecalho}>
       {!semCabecalho && (
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
         <TituloSecao
@@ -70,6 +74,7 @@ export function Pesquisa({ trabalhos, areas, lattes, orcid, semCabecalho = false
       </div>
       )}
 
+      {categorias.length > 1 && (
       <Revelar className={semCabecalho ? '' : 'mt-10'}>
         <div role="group" aria-label="Filtrar por categoria" className="sem-barra -mx-4 flex gap-2 overflow-x-auto px-4 pb-2">
           {CATEGORIAS.map((c) => (
@@ -91,6 +96,7 @@ export function Pesquisa({ trabalhos, areas, lattes, orcid, semCabecalho = false
           ))}
         </div>
       </Revelar>
+      )}
 
       <Revelar className="mt-6">
         <div className="hidden grid-cols-[1fr_12rem_5rem_3rem] gap-6 border-b border-borda px-4 pb-3 font-mono text-xs uppercase tracking-[0.14em] text-tinta-suave md:grid">

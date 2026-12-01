@@ -1,4 +1,7 @@
-import type { Trabalho } from '@/lib/tipos';
+import type { CategoriaTrabalho, Trabalho } from '@/lib/tipos';
+
+/** Categorias de pesquisa; a extensão tem seção própria na página. */
+export const CATEGORIAS_PESQUISA: CategoriaTrabalho[] = ['Projeto de pesquisa', 'Capítulo de livro', 'Pesquisa aberta', 'Orientação de TCC'];
 
 /**
  * Pesquisa, produção e orientações.
@@ -97,6 +100,24 @@ export const trabalhos: Trabalho[] = [
     categoria: 'Orientação de TCC',
     ano: 2022,
     detalhe: 'Mirian Carolina Gomes Lima',
+  },
+  {
+    id: 'ext-impressao-3d',
+    titulo: 'Oficina Introdução à Impressão 3D: do modelo pronto à peça na sua mão',
+    categoria: 'Extensão',
+    ano: 2026,
+    detalhe: 'Laboratório IFPA MAKER Marajó · estudantes, servidores e comunidade de Breves',
+    url: 'https://abner-lucas.github.io/oficinas/impressao-3d',
+    emAndamento: true,
+  },
+  {
+    id: 'ext-letramento-ia',
+    titulo: 'Letramento Digital em IA para estudantes e comunidades de Belém',
+    categoria: 'Extensão',
+    ano: 2026,
+    detalhe: 'Curso gratuito de 20 h em 4 módulos · PRODEPA, iSACI e IFPA',
+    url: 'https://abner-lucas.github.io/letramento-digital-em-ia/',
+    emAndamento: true,
   },
   {
     id: 'ext-dialogos',

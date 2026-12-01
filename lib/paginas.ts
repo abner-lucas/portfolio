@@ -13,7 +13,7 @@ export const PAGINAS: Pagina[] = [
   { href: '/', rotulo: 'Início', chamada: 'ensinar · pesquisar · criar' },
   { href: '/disciplinas', rotulo: 'Disciplinas', chamada: 'planos, materiais e avisos de cada turma' },
   { href: '/laboratorio', rotulo: 'Laboratório', chamada: 'subapps e experimentos ao vivo' },
-  { href: '/pesquisa', rotulo: 'Pesquisa', chamada: 'projetos, publicações e orientações' },
+  { href: '/pesquisa', rotulo: 'Pesquisa & Extensão', chamada: 'projetos, publicações, orientações e extensão' },
   { href: '/sobre', rotulo: 'Sobre', chamada: 'formação e trajetória' },
   { href: '/mural', rotulo: 'Mural', chamada: 'avisos e datas do semestre' },
 ];

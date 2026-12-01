@@ -164,7 +164,7 @@ export function Abertura({ chamada, nome, campus, retrato, video, numeros }: Abe
                 {retrato ? (
                   <img
                     src={retrato}
-                    alt={`Foto do Prof. ${nome}`}
+                    alt={`Caricatura do Prof. ${nome}`}
                     width={460}
                     height={460}
                     fetchPriority="high"
