@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <rect width="800" height="500" fill="#22b07d"/>
+  <g stroke="#0c1a15" stroke-width="6">
+    <path d="M400 110 260 230M400 110 540 230M260 230 190 360M260 230 330 360M540 230 470 360M540 230 610 360"/>
+  </g>
+  <g stroke="#0c1a15" stroke-width="5">
+    <circle cx="400" cy="110" r="42" fill="#c8f05a"/>
+    <circle cx="260" cy="230" r="38" fill="#fff"/><circle cx="540" cy="230" r="38" fill="#fff"/>
+    <circle cx="190" cy="360" r="34" fill="#fff"/><circle cx="330" cy="360" r="34" fill="#ff6b4a"/>
+    <circle cx="470" cy="360" r="34" fill="#fff"/><circle cx="610" cy="360" r="34" fill="#f5b83d"/>
+  </g>
+  <g fill="#0c1a15" font-family="monospace" font-size="30" font-weight="700" text-anchor="middle">
+    <text x="400" y="121">50</text><text x="260" y="241">30</text><text x="540" y="241">70</text>
+    <text x="190" y="371">20</text><text x="330" y="371">40</text><text x="470" y="371">60</text><text x="610" y="371">80</text>
+  </g>
+  <path d="M720 60l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#0c1a15"/>
+  <circle cx="90" cy="440" r="8" fill="#0c1a15"/>
+</svg>
