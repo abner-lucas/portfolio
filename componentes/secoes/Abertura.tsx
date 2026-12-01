@@ -186,20 +186,20 @@ export function Abertura({ chamada, nome, campus, retrato, video, numeros }: Abe
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ type: 'spring', delay: atrasoBase() + 0.7, stiffness: 200, damping: 14 }}
-                className="absolute left-[-12%] top-[-3%] -rotate-6 rounded-[1.6rem] rounded-br-md bg-lima px-5 py-3 font-mao text-xl font-bold leading-tight text-[#0c1a15] shadow-xl sm:left-[-42%] sm:top-[6%] sm:text-2xl"
+                className="absolute left-[-12%] top-[17%] -rotate-6 rounded-[1.4rem] rounded-br-md bg-lima px-3 py-2 font-mao text-base font-bold leading-tight text-[#0c1a15] shadow-xl lg:left-[-42%] lg:top-[6%] sm:rounded-[1.6rem] sm:px-5 sm:py-3 sm:text-2xl"
               >
                 bora criar algo
                 <br />
                 incrível? ✨
               </motion.p>
 
-              <Flutuante className="right-[-14%] top-[30%] sm:right-[-40%]" atraso={atrasoBase() + 0.85} duracao={5}>
+              <Flutuante className="right-[-14%] top-[30%] lg:right-[-40%]" atraso={atrasoBase() + 0.85} duracao={5}>
                 <BrainCircuit className="size-4 text-lima" /> IA & redes neurais
               </Flutuante>
-              <Flutuante className="bottom-[34%] left-[-14%] sm:left-[-46%]" atraso={atrasoBase() + 1} duracao={6}>
+              <Flutuante className="bottom-[34%] left-[-14%] lg:left-[-46%]" atraso={atrasoBase() + 1} duracao={6}>
                 <Bot className="size-4 text-lima" /> Robótica & sensores
               </Flutuante>
-              <Flutuante className="bottom-[14%] right-[-10%] sm:right-[-34%]" atraso={atrasoBase() + 1.15} duracao={5.5}>
+              <Flutuante className="bottom-[14%] right-[-10%] lg:right-[-34%]" atraso={atrasoBase() + 1.15} duracao={5.5}>
                 <MapPin className="size-4 text-coral" /> IFPA {campus}
               </Flutuante>
             </motion.div>
@@ -212,7 +212,7 @@ export function Abertura({ chamada, nome, campus, retrato, video, numeros }: Abe
           className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-y-6 border-t border-palco-borda px-5 py-7 sm:px-8 lg:grid-cols-4"
         >
           {numeros.map((n, i) => (
-            <div key={n.rotulo} className={`flex flex-col-reverse ${i % 2 ? 'pl-5 sm:pl-8' : ''}`}>
+            <div key={n.rotulo} className={`flex flex-col-reverse justify-end ${i % 2 ? 'pl-5 sm:pl-8' : ''}`}>
               <dt className="mt-1 text-sm text-palco-suave">{n.rotulo}</dt>
               <dd className="font-display text-4xl font-bold sm:text-5xl">
                 <Contador valor={n.valor} sufixo={n.sufixo} />

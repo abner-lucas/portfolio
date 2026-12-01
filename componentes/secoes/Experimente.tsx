@@ -43,7 +43,7 @@ export function Experimente({ numero = 2 }: { numero?: number }) {
           descricao="Quatro experimentos calculados ao vivo no seu navegador: ajuste um robô seguidor de linha, gire sólidos, treine um neurônio e meça ondas cerebrais — sem instalar nada."
         />
         <Revelar>
-          <div role="tablist" aria-label="Experimentos" className="flex flex-wrap gap-2 rounded-full border border-borda bg-superficie p-1.5">
+          <div role="tablist" aria-label="Experimentos" className="grid grid-cols-2 gap-1.5 rounded-[1.75rem] border border-borda bg-superficie p-1.5 sm:flex sm:flex-wrap sm:gap-2 sm:rounded-full">
             {EXPERIMENTOS.map((e, i) => (
               <button
                 key={e.id}
@@ -55,7 +55,7 @@ export function Experimente({ numero = 2 }: { numero?: number }) {
                 tabIndex={ativo === e.id ? 0 : -1}
                 onClick={() => setAtivo(e.id)}
                 onKeyDown={(ev) => mover(ev, i)}
-                className={cn(e.tom, 'relative inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold')}
+                className={cn(e.tom, 'relative inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[13px] font-semibold sm:gap-2 sm:px-4 sm:text-sm')}
               >
                 {ativo === e.id && (
                   <motion.span layoutId="experimento-ativo" className="absolute inset-0 rounded-full bg-tom" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />

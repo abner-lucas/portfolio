@@ -73,7 +73,7 @@ export function CabecalhoPagina({ rotulo, numero, titulo, destaque, descricao, t
               className="flex gap-8 border-t border-palco-borda pt-6 lg:flex-col lg:gap-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
             >
               {numeros.map((n) => (
-                <div key={n.rotulo} className="flex flex-col-reverse">
+                <div key={n.rotulo} className="flex flex-col-reverse justify-end">
                   <dt className="text-sm text-palco-suave">{n.rotulo}</dt>
                   <dd className="font-display text-4xl font-bold sm:text-5xl">
                     <Contador valor={n.valor} />

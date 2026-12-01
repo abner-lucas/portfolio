@@ -67,7 +67,7 @@ export function SinoAvisos({ avisos, disciplinas }: SinoAvisosProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute right-0 top-14 w-[min(22rem,calc(100vw-1.5rem))] origin-top-right rounded-3xl border border-borda bg-superficie p-2 shadow-cartao"
+            className="fixed inset-x-3 top-20 origin-top sm:absolute sm:inset-x-auto sm:right-0 sm:top-14 sm:w-[22rem] sm:origin-top-right rounded-3xl border border-borda bg-superficie p-2 shadow-cartao"
           >
             <div className="flex items-center justify-between px-3 py-2">
               <p className="font-display text-base font-bold">Avisos das suas turmas</p>
