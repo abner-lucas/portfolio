@@ -149,52 +149,57 @@ export function Abertura({ chamada, nome, campus, retrato, video, numeros }: Abe
             </motion.div>
           </div>
 
-          {/* Retrato com elementos flutuantes */}
+          {/* Retrato recortado, de pé sobre a linha dos números, com elementos flutuantes */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            initial={{ opacity: 0, y: 70 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, ease: EASE, delay: atrasoBase() + 0.1 }}
-            className="relative mx-auto aspect-square w-full max-w-[26rem]"
+            className="relative -mb-10 self-end justify-self-center"
           >
-            <svg aria-hidden viewBox="0 0 400 400" className="absolute inset-0 size-full animate-[spin_40s_linear_infinite]">
-              <circle cx="200" cy="200" r="196" fill="none" stroke="rgba(200,240,90,0.45)" strokeWidth="1.5" strokeDasharray="4 10" />
-            </svg>
-            <div className="absolute inset-[7%] rounded-full bg-[conic-gradient(from_200deg,#c8f05a,#22b07d,#0e7a54,#c8f05a)] p-1.5">
-              <motion.div style={{ x: fotoX, y: fotoY }} className="size-full overflow-hidden rounded-full bg-palco">
-                {retrato ? (
-                  <img
-                    src={retrato}
-                    alt={`Caricatura do Prof. ${nome}`}
-                    width={460}
-                    height={460}
-                    fetchPriority="high"
-                    className="size-full object-cover"
-                  />
-                ) : (
-                  <div className="grid size-full place-items-center font-display text-8xl font-extrabold text-lima">ÁL</div>
-                )}
-              </motion.div>
-            </div>
+            {/* Brilho e formas decorativas atrás da figura */}
+            <div
+              aria-hidden
+              className="absolute inset-x-[-12%] bottom-0 top-[12%] -z-10 rounded-t-full bg-[radial-gradient(ellipse_at_50%_38%,rgba(200,240,90,0.32),rgba(34,176,125,0.2)_42%,transparent_70%)] blur-xl"
+            />
+            <span aria-hidden className="absolute left-[-14%] top-[22%] size-4 rounded-full border-[3px] border-coral" />
+            <span aria-hidden className="absolute right-[-10%] top-[8%] size-3 rounded-full border-[3px] border-azul" />
+            <span aria-hidden className="absolute right-[-4%] top-[52%] size-2.5 rounded-full bg-lima" />
+            <span aria-hidden className="absolute left-[2%] top-[58%] size-3 rounded-full border-[3px] border-lima" />
+
+            <motion.div style={{ x: fotoX, y: fotoY }}>
+              {retrato ? (
+                <img
+                  src={retrato}
+                  alt={`Prof. ${nome}`}
+                  width={740}
+                  height={1333}
+                  fetchPriority="high"
+                  className="mx-auto h-[56svh] min-h-[22rem] max-h-[40rem] w-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)] [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
+                />
+              ) : (
+                <div className="grid size-72 place-items-center font-display text-8xl font-extrabold text-lima">ÁL</div>
+              )}
+            </motion.div>
 
             <motion.div style={{ x: chipX, y: chipY }} className="absolute inset-0">
               <motion.p
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ type: 'spring', delay: atrasoBase() + 0.7, stiffness: 200, damping: 14 }}
-                className="absolute -left-2 top-[4%] -rotate-6 rounded-[1.6rem] rounded-bl-md bg-lima px-5 py-3 font-mao text-xl font-bold leading-tight text-[#0c1a15] shadow-xl sm:-left-6 sm:text-2xl"
+                className="absolute left-[-12%] top-[-3%] -rotate-6 rounded-[1.6rem] rounded-br-md bg-lima px-5 py-3 font-mao text-xl font-bold leading-tight text-[#0c1a15] shadow-xl sm:left-[-42%] sm:top-[6%] sm:text-2xl"
               >
                 bora criar algo
                 <br />
                 incrível? ✨
               </motion.p>
 
-              <Flutuante className="right-0 top-[30%] sm:right-[-4%]" atraso={atrasoBase() + 0.85} duracao={5}>
+              <Flutuante className="right-[-14%] top-[30%] sm:right-[-40%]" atraso={atrasoBase() + 0.85} duracao={5}>
                 <BrainCircuit className="size-4 text-lima" /> IA & redes neurais
               </Flutuante>
-              <Flutuante className="bottom-[16%] left-0 sm:left-[-6%]" atraso={atrasoBase() + 1} duracao={6}>
+              <Flutuante className="bottom-[34%] left-[-14%] sm:left-[-46%]" atraso={atrasoBase() + 1} duracao={6}>
                 <Bot className="size-4 text-lima" /> Robótica & sensores
               </Flutuante>
-              <Flutuante className="bottom-[1%] right-[4%] sm:right-[6%]" atraso={atrasoBase() + 1.15} duracao={5.5}>
+              <Flutuante className="bottom-[14%] right-[-10%] sm:right-[-34%]" atraso={atrasoBase() + 1.15} duracao={5.5}>
                 <MapPin className="size-4 text-coral" /> IFPA {campus}
               </Flutuante>
             </motion.div>

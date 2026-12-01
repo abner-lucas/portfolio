@@ -42,7 +42,7 @@ export default async function Inicio() {
         nome={perfil.nomeCurto}
         campus={perfil.campus}
         chamada={perfil.chamada}
-        retrato={retrato}
+        retrato={imagem('abertura-retrato') ?? retrato}
         video={video('abertura')}
         numeros={[
           { valor: new Date().getFullYear() - numeros.desde, sufixo: '', rotulo: `anos de docência (desde ${numeros.desde})` },
