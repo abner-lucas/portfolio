@@ -29,12 +29,12 @@ export function Secao({ id, rotulo, variante = 'aberta', divisor = true, classNa
   const reduzir = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.65'] });
 
+  // Só o painel escuro "se abre"; em seções sem fundo o recorte apenas cortaria conteúdo.
+  // O recuo do topo é em px e menor que o padding do painel, para nunca alcançar o conteúdo.
   const recorte = useTransform(
     scrollYProgress,
     [0, 1],
-    variante === 'palco'
-      ? ['inset(4% 5% 0% 5% round 56px)', 'inset(0% 0% 0% 0% round 32px)']
-      : ['inset(3% 2% 0% 2% round 40px)', 'inset(0% 0% 0% 0% round 0px)'],
+    ['inset(20px 5% 0px 5% round 56px)', 'inset(0px 0% 0px 0% round 32px)'],
   );
   const deslocamento = useTransform(scrollYProgress, [0, 1], [48, 0]);
   const opacidade = useTransform(scrollYProgress, [0, 0.4], [0.7, 1]);
@@ -49,7 +49,11 @@ export function Secao({ id, rotulo, variante = 'aberta', divisor = true, classNa
     >
       {variante === 'aberta' && divisor && <Divisor />}
       <motion.div
-        style={reduzir ? undefined : { clipPath: recorte, y: deslocamento, opacity: opacidade }}
+        style={
+          reduzir
+            ? undefined
+            : { clipPath: variante === 'palco' ? recorte : undefined, y: deslocamento, opacity: opacidade }
+        }
         className={cn(
           variante === 'palco' &&
             'no-palco grao relative overflow-hidden rounded-[2rem] bg-palco text-palco-tinta py-14 sm:py-20',
