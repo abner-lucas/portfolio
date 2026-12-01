@@ -168,7 +168,7 @@ export function Abertura({ chamada, nome, campus, retrato, video, numeros }: Abe
                     width={460}
                     height={460}
                     fetchPriority="high"
-                    className="size-full scale-[1.13] object-cover"
+                    className="size-full object-cover"
                   />
                 ) : (
                   <div className="grid size-full place-items-center font-display text-8xl font-extrabold text-lima">ÁL</div>

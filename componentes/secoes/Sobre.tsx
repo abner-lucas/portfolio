@@ -33,7 +33,7 @@ export function Sobre({ perfil, retrato, resumo = false, numero = 1 }: { perfil:
             <Robozinho corpo="#ffffff" className="absolute right-5 top-6 w-20 rotate-6 text-[#0c1a15] sm:w-24" />
             <div className="absolute -bottom-6 -right-6 aspect-square w-[78%] overflow-hidden rounded-full border-[6px] border-[#0c1a15]">
               {retrato ? (
-                <img src={retrato} alt="" loading="lazy" className="size-full scale-[1.13] object-cover grayscale-[15%]" />
+                <img src={retrato} alt="" loading="lazy" className="size-full object-cover" />
               ) : (
                 <div className="size-full bg-palco" />
               )}
