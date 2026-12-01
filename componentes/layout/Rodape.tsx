@@ -50,7 +50,7 @@ export function Rodape({ perfil }: { perfil: Perfil }) {
           </div>
           <div className="flex flex-col items-center justify-between gap-4 pt-6 text-xs text-palco-suave sm:flex-row">
             <p className="flex items-center gap-2">
-              <Robozinho className="w-8 text-palco-tinta" />
+              <Robozinho corpo="var(--lima)" detalhe="var(--palco)" contorno="var(--palco)" className="w-8 shrink-0 text-lima" />
               <span>
                 © {new Date().getFullYear()} {perfil.titulo} ·{' '}
                 <span className="font-mao text-base text-lima">sentir. pensar. agir.</span>

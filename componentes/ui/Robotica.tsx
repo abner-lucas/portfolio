@@ -76,27 +76,38 @@ export function TrilhaCanto({ className }: { className?: string }) {
 
 /**
  * Robozinho mascote em traço de caneta: a antena pisca como LED, os olhos
- * piscam e o braço acena. Herda a cor de `currentColor`.
+ * piscam e o braço acena. Herda a cor de `currentColor` por padrão, permitindo
+ * sobrescrever `detalhe` (olhos, boca e botão) e `contorno` para fundos escuros.
  */
-export function Robozinho({ className, corpo = 'var(--lima)' }: { className?: string; corpo?: string }) {
+export function Robozinho({
+  className,
+  corpo = 'var(--lima)',
+  detalhe = 'currentColor',
+  contorno = 'currentColor',
+}: {
+  className?: string;
+  corpo?: string;
+  detalhe?: string;
+  contorno?: string;
+}) {
   return (
     <svg aria-hidden viewBox="0 0 90 96" className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d="M45 16V6" stroke="currentColor" strokeWidth="3.5" />
-      <circle cx="45" cy="6" r="4.5" fill="var(--coral)" stroke="currentColor" strokeWidth="2.5" className="robo-led" />
-      <rect x="9" y="30" width="7" height="14" rx="3" fill={corpo} stroke="currentColor" strokeWidth="3" />
-      <rect x="74" y="30" width="7" height="14" rx="3" fill={corpo} stroke="currentColor" strokeWidth="3" />
-      <rect x="16" y="16" width="58" height="42" rx="12" fill={corpo} stroke="currentColor" strokeWidth="3.5" />
+      <circle cx="45" cy="6" r="4.5" fill="var(--coral)" stroke={contorno} strokeWidth="2.5" className="robo-led" />
+      <rect x="9" y="30" width="7" height="14" rx="3" fill={corpo} stroke={contorno} strokeWidth="3" />
+      <rect x="74" y="30" width="7" height="14" rx="3" fill={corpo} stroke={contorno} strokeWidth="3" />
+      <rect x="16" y="16" width="58" height="42" rx="12" fill={corpo} stroke={contorno} strokeWidth="3.5" />
       <g className="robo-olhos">
-        <circle cx="34" cy="35" r="5.5" fill="currentColor" />
-        <circle cx="56" cy="35" r="5.5" fill="currentColor" />
+        <circle cx="34" cy="35" r="5.5" fill={detalhe} />
+        <circle cx="56" cy="35" r="5.5" fill={detalhe} />
       </g>
-      <path d="M36 47q9 6 18 0" stroke="currentColor" strokeWidth="3" />
-      <rect x="27" y="62" width="36" height="26" rx="7" fill={corpo} stroke="currentColor" strokeWidth="3.5" />
-      <circle cx="45" cy="75" r="4" fill="currentColor" />
+      <path d="M36 47q9 6 18 0" stroke={detalhe} strokeWidth="3" />
+      <rect x="27" y="62" width="36" height="26" rx="7" fill={corpo} stroke={contorno} strokeWidth="3.5" />
+      <circle cx="45" cy="75" r="4" fill={detalhe} />
       <path d="M27 70 16 80" stroke="currentColor" strokeWidth="3.5" />
       <g className="robo-braco">
         <path d="M63 70 75 58" stroke="currentColor" strokeWidth="3.5" />
-        <circle cx="77" cy="55" r="4.5" fill={corpo} stroke="currentColor" strokeWidth="3" />
+        <circle cx="77" cy="55" r="4.5" fill={corpo} stroke={contorno} strokeWidth="3" />
       </g>
     </svg>
   );
